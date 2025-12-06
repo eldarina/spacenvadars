@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders - Hand Tracking Edition</title>
+    <meta name="description" content="Play Space Invaders using hand gestures! Control your ship with webcam hand tracking.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Webcam Preview -->
+        <div class="webcam-container" id="webcamContainer">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="handCanvas"></canvas>
+            <div class="webcam-label">
+                <span class="status-dot"></span>
+                Hand Tracking
+            </div>
+        </div>
+
+        <!-- Game Header -->
+        <header class="game-header">
+            <div class="score-display">
+                <span class="label">SCORE</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <h1 class="game-title">SPACE INVADERS</h1>
+            <div class="lives-display">
+                <span class="label">LIVES</span>
+                <div class="lives" id="lives">
+                    <span class="life">♥</span>
+                    <span class="life">♥</span>
+                    <span class="life">♥</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Canvas -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Start Screen Overlay -->
+            <div class="overlay" id="startScreen">
+                <div class="overlay-content">
+                    <h2>SPACE INVADERS</h2>
+                    <p class="subtitle">Hand Tracking Edition</p>
+                    <div class="instructions">
+                        <div class="instruction">
+                            <span class="gesture">✋</span>
+                            <span>Move hand to control ship</span>
+                        </div>
+                        <div class="instruction">
+                            <span class="gesture">👆</span>
+                            <span>Point up to fire</span>
+                        </div>
+                        <div class="instruction">
+                            <span class="gesture">✊</span>
+                            <span>Make fist to pause</span>
+                        </div>
+                    </div>
+                    <button class="start-btn" id="startBtn">
+                        <span>START GAME</span>
+                    </button>
+                    <p class="camera-note">Camera permission required</p>
+                </div>
+            </div>
+
+            <!-- Pause Screen Overlay -->
+            <div class="overlay hidden" id="pauseScreen">
+                <div class="overlay-content">
+                    <h2>PAUSED</h2>
+                    <p>Open your hand to resume</p>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div class="overlay hidden" id="gameOverScreen">
+                <div class="overlay-content">
+                    <h2>GAME OVER</h2>
+                    <p class="final-score">Final Score: <span id="finalScore">0</span></p>
+                    <button class="start-btn" id="restartBtn">
+                        <span>PLAY AGAIN</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Victory Overlay -->
+            <div class="overlay hidden" id="victoryScreen">
+                <div class="overlay-content victory">
+                    <h2>VICTORY!</h2>
+                    <p class="final-score">Final Score: <span id="victoryScore">0</span></p>
+                    <button class="start-btn" id="victoryRestartBtn">
+                        <span>PLAY AGAIN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gesture Indicator -->
+        <div class="gesture-indicator" id="gestureIndicator">
+            <span class="gesture-icon" id="gestureIcon">✋</span>
+            <span class="gesture-text" id="gestureText">Waiting for hand...</span>
+        </div>
+    </div>
+
+    <!-- MediaPipe Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.min.js" crossorigin="anonymous"></script>
+    <script src="game.js"></script>
+</body>
+</html>
